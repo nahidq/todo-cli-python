@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.pyo
+*.log
+.vscode/
+.idea/
+.DS_Store
+venv/
+.env/
+to_do_list_file.json
