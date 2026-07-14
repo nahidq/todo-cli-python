@@ -58,7 +58,7 @@ class TaskBookEntry:
             task_index: Optional[str] = None,
             create_date: Optional[str] = None,
     ):
-        self.task_index = str(uuid.uuid4()) if index is None else index
+        self.task_index = str(uuid.uuid4()) if task_index  is None else task_index
         self.description = description.strip()
         self.status = status
         self.priority = priority
@@ -81,8 +81,8 @@ class TaskBookEntry:
         return TaskBookEntry(
             task_index=data.get("task_index"),
             description=data["description"],
-            status=TaskStatus.string_to_task_status(data["status"]),
-            priority=Priority.str_to_priority(data["priority"]),
+            status=TaskStatus.from_string(data["status"]),
+            priority=Priority.from_string(data["priority"]),
             due_date=data["due_date"],
             create_date=data["create_date"]
 
